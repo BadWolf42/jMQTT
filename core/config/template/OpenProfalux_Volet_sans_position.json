@@ -1,0 +1,142 @@
+{
+    "OpenProfalux (Volet sans position)": {
+        "name": "OpenProfalux (Volet sans position)",
+        "eqType_name": "jMQTT",
+        "comment": "Centrale, zone, ou volet sans position (non étalonné, ou sans écoute radio permanente), piloté par OpenProfalux (https://github.com/Isno-Open/OpenProfalux).\nTopic de base : openprofalux/cover/<nom>, nom tel qu'affiché sur la page du boîtier, espaces remplacés par _.",
+        "configuration": {
+            "auto_add_topic": "%s/#",
+            "createtime": "2026-12-15 16:33:52",
+            "type": "eqpt",
+            "auto_add_cmd": "0",
+            "Qos": "1",
+            "icone": "volet",
+            "battery_type": "Secteur",
+            "updatetime": "2026-12-15 16:33:52"
+        },
+        "category": {
+            "heating": "0",
+            "security": "0",
+            "energy": "0",
+            "light": "0",
+            "opening": "1",
+            "automatism": "0",
+            "multimedia": "0",
+            "default": "0"
+        },
+        "display": {
+            "backGraph::info": 0
+        },
+        "order": 0,
+        "status": {
+            "lastCommunication": "2026-12-15 16:33:52",
+            "timeout": 0,
+            "enableDatime": "2026-12-15 16:33:52"
+        },
+        "cache": [],
+        "commands": [
+            {
+                "eqType": "jMQTT",
+                "name": "Etat",
+                "order": 0,
+                "type": "info",
+                "subType": "string",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/state"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_STATE",
+                "eqType": "jMQTT",
+                "name": "Ouvert",
+                "order": 1,
+                "type": "info",
+                "subType": "binary",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/state",
+                    "calculValueOffset": "#value# != \"closed\""
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "display": {
+                    "showStatsOnmobile": 0,
+                    "showStatsOndashboard": 0
+                },
+                "isVisible": 0,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_UP",
+                "eqType": "jMQTT",
+                "name": "Monter",
+                "order": 2,
+                "type": "action",
+                "subType": "other",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/set",
+                    "request": "OPEN",
+                    "retain": "0",
+                    "autoPub": "0"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_STOP",
+                "eqType": "jMQTT",
+                "name": "Arret",
+                "order": 3,
+                "type": "action",
+                "subType": "other",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/set",
+                    "request": "STOP",
+                    "retain": "0",
+                    "autoPub": "0"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_DOWN",
+                "eqType": "jMQTT",
+                "name": "Descendre",
+                "order": 4,
+                "type": "action",
+                "subType": "other",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/set",
+                    "request": "CLOSE",
+                    "retain": "0",
+                    "autoPub": "0"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            }
+        ]
+    }
+}

@@ -1,0 +1,168 @@
+{
+    "OpenProfalux (Volet)": {
+        "name": "OpenProfalux (Volet)",
+        "eqType_name": "jMQTT",
+        "comment": "Volet Profalux ou Somfy RTS piloté par OpenProfalux (https://github.com/Isno-Open/OpenProfalux).\nTopic de base : openprofalux/cover/<nom du volet>, nom tel qu'affiché sur la page du boîtier, espaces remplacés par _.\nPosition : 100 = ouvert, 0 = fermé (volet étalonné, écoute radio permanente activée).",
+        "configuration": {
+            "auto_add_topic": "%s/#",
+            "createtime": "2026-12-15 16:25:33",
+            "type": "eqpt",
+            "auto_add_cmd": "0",
+            "Qos": "1",
+            "icone": "volet",
+            "battery_type": "Secteur",
+            "updatetime": "2026-12-15 16:27:37"
+        },
+        "category": {
+            "heating": "0",
+            "security": "0",
+            "energy": "0",
+            "light": "0",
+            "opening": "1",
+            "automatism": "0",
+            "multimedia": "0",
+            "default": "0"
+        },
+        "display": {
+            "backGraph::info": 0
+        },
+        "order": 0,
+        "status": {
+            "lastCommunication": "2026-12-15 16:33:52",
+            "timeout": 0,
+            "enableDatime": "2026-12-15 16:33:52"
+        },
+        "cache": [],
+        "commands": [
+            {
+                "eqType": "jMQTT",
+                "name": "Etat",
+                "order": 0,
+                "type": "info",
+                "subType": "string",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/state"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_STATE",
+                "eqType": "jMQTT",
+                "name": "Position (valeur)",
+                "order": 1,
+                "type": "info",
+                "subType": "numeric",
+                "isHistorized": "0",
+                "unite": "%",
+                "configuration": {
+                    "topic": "%s/position",
+                    "minValue": "0",
+                    "maxValue": "100"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "display": {
+                    "showStatsOnmobile": 0,
+                    "showStatsOndashboard": 0
+                },
+                "isVisible": 0,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_UP",
+                "eqType": "jMQTT",
+                "name": "Monter",
+                "order": 2,
+                "type": "action",
+                "subType": "other",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/set",
+                    "request": "OPEN",
+                    "retain": "0",
+                    "autoPub": "0"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_STOP",
+                "eqType": "jMQTT",
+                "name": "Arret",
+                "order": 3,
+                "type": "action",
+                "subType": "other",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/set",
+                    "request": "STOP",
+                    "retain": "0",
+                    "autoPub": "0"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_DOWN",
+                "eqType": "jMQTT",
+                "name": "Descendre",
+                "order": 4,
+                "type": "action",
+                "subType": "other",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/set",
+                    "request": "CLOSE",
+                    "retain": "0",
+                    "autoPub": "0"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "isVisible": 1,
+                "alert": []
+            },
+            {
+                "generic_type": "FLAP_SLIDER",
+                "eqType": "jMQTT",
+                "name": "Position",
+                "order": 5,
+                "type": "action",
+                "subType": "slider",
+                "isHistorized": "0",
+                "configuration": {
+                    "topic": "%s/set_position",
+                    "request": "#slider#",
+                    "minValue": "0",
+                    "maxValue": "100",
+                    "retain": "0",
+                    "autoPub": "0"
+                },
+                "template": {
+                    "dashboard": "core::default",
+                    "mobile": "core::default"
+                },
+                "value": "Position (valeur)",
+                "isVisible": 1,
+                "alert": []
+            }
+        ]
+    }
+}
